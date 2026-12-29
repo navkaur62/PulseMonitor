@@ -1,4 +1,5 @@
-
+import AddMonitor from "./components/AddMonitor";
+export const instant = false;
 type Monitor = {
   id: string;
   name: string;
@@ -254,7 +255,10 @@ export default async function Home() {
             </article>
           ))}
         </div>
-
+{/* Add Monitor Section */}
+<div className="mb-8">
+  <AddMonitor />
+</div>
         <section
           id="monitors"
           className="rounded-xl border border-slate-800 bg-[#101a2a] p-6"
@@ -343,19 +347,21 @@ export default async function Home() {
                         </td>
 
                         <td className="px-4 py-4 font-medium text-slate-300">
-                          {stats
+                          {typeof stats?.uptimePercentage === "number"
                             ? `${stats.uptimePercentage.toFixed(2)}%`
                             : "—"}
                         </td>
 
                         <td className="px-4 py-4 text-slate-400">
-                          {stats
+                          {typeof stats?.averageResponseTimeMs === "number"
                             ? `${stats.averageResponseTimeMs} ms`
                             : "—"}
                         </td>
 
                         <td className="px-4 py-4 text-slate-400">
-                          {latestCheck?.statusCode ?? "—"}
+                          {typeof latestCheck?.statusCode === "number"
+                            ? latestCheck.statusCode
+                            : "—"}
                         </td>
                       </tr>
                     );
@@ -383,28 +389,28 @@ export default async function Home() {
                 <div>
                   <p className="text-xs text-slate-500">Total Checks</p>
                   <p className="mt-1 text-xl font-bold">
-                    {stats?.totalChecks ?? "—"}
+                    {typeof stats?.totalChecks === "number" ? stats.totalChecks : "—"}
                   </p>
                 </div>
 
                 <div>
                   <p className="text-xs text-slate-500">Successful</p>
                   <p className="mt-1 text-xl font-bold text-emerald-400">
-                    {stats?.successfulChecks ?? "—"}
+                    {typeof stats?.successfulChecks === "number" ? stats.successfulChecks : "—"}
                   </p>
                 </div>
 
                 <div>
                   <p className="text-xs text-slate-500">Failed</p>
                   <p className="mt-1 text-xl font-bold text-red-400">
-                    {stats?.failedChecks ?? "—"}
+                    {typeof stats?.failedChecks === "number" ? stats.failedChecks : "—"}
                   </p>
                 </div>
 
                 <div>
                   <p className="text-xs text-slate-500">Uptime</p>
                   <p className="mt-1 text-xl font-bold text-blue-400">
-                    {stats
+                    {typeof stats?.uptimePercentage === "number"
                       ? `${stats.uptimePercentage.toFixed(2)}%`
                       : "—"}
                   </p>
