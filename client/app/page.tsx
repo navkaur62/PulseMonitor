@@ -1,4 +1,5 @@
 import AddMonitor from "./components/AddMonitor";
+import MonitorActions from "./components/MonitorActions";
 export const instant = false;
 type Monitor = {
   id: string;
@@ -294,6 +295,7 @@ export default async function Home() {
                     <th className="px-4 py-3 font-medium">Uptime</th>
                     <th className="px-4 py-3 font-medium">Avg Response</th>
                     <th className="px-4 py-3 font-medium">Last HTTP</th>
+                    <th className="px-4 py-3 font-medium">Actions</th>
                   </tr>
                 </thead>
 
@@ -362,6 +364,10 @@ export default async function Home() {
                           {typeof latestCheck?.statusCode === "number"
                             ? latestCheck.statusCode
                             : "—"}
+                        </td>
+
+                        <td className="px-4 py-4">
+                          <MonitorActions monitor={monitor} />
                         </td>
                       </tr>
                     );
