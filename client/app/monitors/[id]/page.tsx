@@ -1,4 +1,4 @@
-
+import ManualHealthCheck from "../../components/ManualHealthCheck";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 export const instant = false;
@@ -199,7 +199,7 @@ export default async function MonitorDetailsPage({
             <span>Created: {formatDate(monitor.createdAt)}</span>
           </div>
         </header>
-
+        <ManualHealthCheck monitorId={monitor.id} />
         <section className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {cards.map((card) => (
             <article
