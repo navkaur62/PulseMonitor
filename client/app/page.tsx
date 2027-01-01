@@ -1,5 +1,6 @@
 import AddMonitor from "./components/AddMonitor";
 import MonitorActions from "./components/MonitorActions";
+import Link from "next/link";
 export const instant = false;
 type Monitor = {
   id: string;
@@ -324,9 +325,12 @@ export default async function Home() {
                         className="border-b border-slate-800/70 last:border-0 hover:bg-slate-800/30"
                       >
                         <td className="px-4 py-4">
-                          <p className="font-semibold text-slate-200">
+                          <Link
+                             href={`/monitors/${monitor.id}`}
+                             className="font-semibold text-blue-400 hover:text-blue-300"
+                          >
                             {monitor.name}
-                          </p>
+                          </Link>
                           <p className="mt-1 max-w-xs truncate text-xs text-slate-500">
                             {monitor.url}
                           </p>
